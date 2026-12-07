@@ -1,0 +1,224 @@
+{
+  "first_utc": "2025-02-01 00:00:00",
+  "last_utc": "2025-06-30 23:00:00",
+  "time_steps": 3600,
+  "missing_hours": 0,
+  "grid_lat_lon": [
+    24,
+    32
+  ],
+  "land_cells": 768,
+  "province_cells": 362,
+  "lat_range": [
+    38.400000000000006,
+    40.7
+  ],
+  "lon_range": [
+    35.8,
+    38.9
+  ],
+  "nan_share": {
+    "t2m": 0.0,
+    "d2m": 0.0,
+    "skt": 0.0,
+    "stl1": 0.0,
+    "swvl1": 0.0,
+    "u10": 0.0,
+    "v10": 0.0,
+    "tp": 0.0
+  },
+  "province": {
+    "t2m_min_c": -27.49,
+    "t2m_min_time_utc": "2025-02-24T03:00:00.000000000",
+    "frost_hours_per_cell_t2m_lt_0c": {
+      "median": 1064.5,
+      "max": 1447.0
+    }
+  },
+  "full_box": {
+    "t2m_min_c": -27.49,
+    "t2m_min_time_utc": "2025-02-24T03:00:00.000000000",
+    "frost_hours_per_cell_t2m_lt_0c": {
+      "median": 1020.0,
+      "max": 1513.0
+    }
+  },
+  "district_summary_full_period": [
+    {
+      "district": "Ak\u0131nc\u0131lar",
+      "t2m_min_c": -19.72,
+      "t2m_min_time_utc": "2025-02-24T04:00:00.000000000"
+    },
+    {
+      "district": "Alt\u0131nyayla",
+      "t2m_min_c": -23.8,
+      "t2m_min_time_utc": "2025-02-24T03:00:00.000000000"
+    },
+    {
+      "district": "Divri\u011fi",
+      "t2m_min_c": -23.68,
+      "t2m_min_time_utc": "2025-02-24T04:00:00.000000000"
+    },
+    {
+      "district": "Do\u011fan\u015far",
+      "t2m_min_c": -20.35,
+      "t2m_min_time_utc": "2025-02-24T02:00:00.000000000"
+    },
+    {
+      "district": "Gemerek",
+      "t2m_min_c": -23.23,
+      "t2m_min_time_utc": "2025-02-24T05:00:00.000000000"
+    },
+    {
+      "district": "G\u00f6lova",
+      "t2m_min_c": -20.67,
+      "t2m_min_time_utc": "2025-02-24T04:00:00.000000000"
+    },
+    {
+      "district": "G\u00fcr\u00fcn",
+      "t2m_min_c": -27.49,
+      "t2m_min_time_utc": "2025-02-24T03:00:00.000000000"
+    },
+    {
+      "district": "Hafik",
+      "t2m_min_c": -23.84,
+      "t2m_min_time_utc": "2025-02-22T04:00:00.000000000"
+    },
+    {
+      "district": "Kangal",
+      "t2m_min_c": -25.49,
+      "t2m_min_time_utc": "2025-02-24T04:00:00.000000000"
+    },
+    {
+      "district": "Koyulhisar",
+      "t2m_min_c": -20.07,
+      "t2m_min_time_utc": "2025-02-22T04:00:00.000000000"
+    },
+    {
+      "district": "Merkez",
+      "t2m_min_c": -24.34,
+      "t2m_min_time_utc": "2025-02-22T03:00:00.000000000"
+    },
+    {
+      "district": "Su\u015fehri",
+      "t2m_min_c": -19.76,
+      "t2m_min_time_utc": "2025-02-24T02:00:00.000000000"
+    },
+    {
+      "district": "Ula\u015f",
+      "t2m_min_c": -24.35,
+      "t2m_min_time_utc": "2025-02-22T04:00:00.000000000"
+    },
+    {
+      "district": "Y\u0131ld\u0131zeli",
+      "t2m_min_c": -25.69,
+      "t2m_min_time_utc": "2025-02-22T02:00:00.000000000"
+    },
+    {
+      "district": "Zara",
+      "t2m_min_c": -24.19,
+      "t2m_min_time_utc": "2025-02-22T04:00:00.000000000"
+    },
+    {
+      "district": "\u0130mranl\u0131",
+      "t2m_min_c": -22.08,
+      "t2m_min_time_utc": "2025-02-22T04:00:00.000000000"
+    },
+    {
+      "district": "\u015eark\u0131\u015fla",
+      "t2m_min_c": -24.51,
+      "t2m_min_time_utc": "2025-02-24T03:00:00.000000000"
+    }
+  ],
+  "district_summary_9_13_apr_2025": [
+    {
+      "district": "Ak\u0131nc\u0131lar",
+      "t2m_min_c": -18.95,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "Alt\u0131nyayla",
+      "t2m_min_c": -19.11,
+      "t2m_min_time_utc": "2025-04-12T04:00:00.000000000"
+    },
+    {
+      "district": "Divri\u011fi",
+      "t2m_min_c": -14.79,
+      "t2m_min_time_utc": "2025-04-11T03:00:00.000000000"
+    },
+    {
+      "district": "Do\u011fan\u015far",
+      "t2m_min_c": -17.72,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "Gemerek",
+      "t2m_min_c": -19.09,
+      "t2m_min_time_utc": "2025-04-12T04:00:00.000000000"
+    },
+    {
+      "district": "G\u00f6lova",
+      "t2m_min_c": -17.42,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "G\u00fcr\u00fcn",
+      "t2m_min_c": -19.48,
+      "t2m_min_time_utc": "2025-04-12T04:00:00.000000000"
+    },
+    {
+      "district": "Hafik",
+      "t2m_min_c": -17.23,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "Kangal",
+      "t2m_min_c": -18.77,
+      "t2m_min_time_utc": "2025-04-12T04:00:00.000000000"
+    },
+    {
+      "district": "Koyulhisar",
+      "t2m_min_c": -15.79,
+      "t2m_min_time_utc": "2025-04-11T03:00:00.000000000"
+    },
+    {
+      "district": "Merkez",
+      "t2m_min_c": -18.11,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "Su\u015fehri",
+      "t2m_min_c": -19.04,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "Ula\u015f",
+      "t2m_min_c": -18.51,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "Y\u0131ld\u0131zeli",
+      "t2m_min_c": -17.15,
+      "t2m_min_time_utc": "2025-04-12T04:00:00.000000000"
+    },
+    {
+      "district": "Zara",
+      "t2m_min_c": -18.23,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "\u0130mranl\u0131",
+      "t2m_min_c": -17.93,
+      "t2m_min_time_utc": "2025-04-11T02:00:00.000000000"
+    },
+    {
+      "district": "\u015eark\u0131\u015fla",
+      "t2m_min_c": -19.86,
+      "t2m_min_time_utc": "2025-04-12T04:00:00.000000000"
+    }
+  ],
+  "figures": [
+    "era5_min_t2m_map.png",
+    "era5_t2m_timeseries.png"
+  ]
+}

@@ -1,0 +1,37 @@
+SNOW INSULATION SENSITIVITY — coldest April night: 2025-04-11
+
+A higher snow-depth threshold is MORE strict: fewer cells count as
+insulated, so MORE cereal area stays at high/moderate risk.
+5 cm is the most generous (most cells insulated);
+20 cm is the most conservative (fewest cells insulated).
+
+The April result depends strongly on this assumption.
+'Snow insulation threshold for Sivas wheat' is a funded-phase
+research question (field measurement of crown temperature vs.
+snow depth under continental-climate conditions).
+
+Province-wide cereal area shares (coldest April night):
+  Model           none_no_exceedance           low      moderate          high
+  ------------------------------------------------------------------------
+  B (no snow)              17.0%          1.7%          5.4%         75.9%
+  C @5cm                   18.7%          5.4%         75.9%          0.0%
+  C @10cm                  17.5%          3.6%         14.8%         64.2%
+  C @20cm                  17.0%          1.8%          5.3%         75.8%
+
+Per-district high-risk share (coldest April night):
+  District              B  C@5cm  C@10cm  C@20cm
+  ----------------------------------------------
+  Akıncılar            0%      0%      0%      0%
+  Divriği             83%      0%     80%     83%
+  Doğanşar            26%      0%      0%     24%
+  Gemerek            100%      0%    100%    100%
+  Gölova               0%      0%      0%      0%
+  Hafik               22%      0%     22%     22%
+  Koyulhisar           0%      0%      0%      0%
+  Merkez              66%      0%     64%     66%
+  Suşehri             57%      0%      0%     56%
+  Yıldızeli          100%      0%     59%    100%
+  Zara                 1%      0%      1%      1%
+  İmranlı              0%      0%      0%      0%
+  Şarkışla           100%      0%     91%    100%
+

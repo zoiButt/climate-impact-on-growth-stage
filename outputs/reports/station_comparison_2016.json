@@ -1,0 +1,43 @@
+{
+  "season": 2016,
+  "station_wmo": "17090",
+  "station_name": "Sivas Nuri Demirag Airport (LTAR)",
+  "station_coords_true": {
+    "lat": 39.8138,
+    "lon": 36.9035,
+    "elev_m": 1597,
+    "elev_source": "OurAirports (CC0, sourced from AIP Turkey): 5239 ft = 1597 m"
+  },
+  "station_coords_isd_meteostat": {
+    "lat": 39.75,
+    "lon": 37.0167,
+    "elev_m": 1285,
+    "note": "NOAA ISD and meteostat both list these wrong coordinates"
+  },
+  "era5_cell": {
+    "lat": 39.800000000000004,
+    "lon": 36.9
+  },
+  "matched_hours": 383,
+  "mean_bias_era5_minus_station_c": -0.11,
+  "mae_c": 1.83,
+  "rmse_c": 2.21,
+  "era5_cell_elevation_glo30": {
+    "dem_mean_m": 1560.7,
+    "dem_min_m": 1374.9,
+    "dem_max_m": 1651.8,
+    "note": "GLO-30 DEM mean approximates but is not ERA5-Land model orography"
+  },
+  "night_20_21_apr": {
+    "station_min_c": 10.0,
+    "station_min_time_utc": "2016-04-20 22:00:00",
+    "era5_min_c": 9.55,
+    "era5_min_time_utc": "2016-04-21 03:00:00"
+  },
+  "night_21_22_apr": {
+    "station_min_c": -5.0,
+    "station_min_time_utc": "2016-04-21 22:00:00",
+    "era5_min_c": -2.52,
+    "era5_min_time_utc": "2016-04-22 01:00:00"
+  }
+}

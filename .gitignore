@@ -1,0 +1,34 @@
+# Large or regenerable data: keep out of git
+data/raw/**/*.nc
+data/raw/**/*.nc.part
+data/interim/*
+data/processed/*
+data/external/geoBoundaries-TUR-*.geojson
+data/external/reports/ministry_phenology_*.xlsx
+data/forecast/*
+!**/.gitkeep
+
+# Python / IDE
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.DS_Store
+
+# Credentials / secrets
+.env
+.ee_project
+*.pem
+*.key
+credentials.json
+service_account*.json
+
+# AI assistant files
+
+# Diagnostic scripts (not part of pipeline)
+scripts/compute_gdd_districts.py
+scripts/diag_*.py
+scripts/diag_*.py
+scripts/diag_*.py

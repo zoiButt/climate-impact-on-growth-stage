@@ -1,0 +1,254 @@
+========================================================================
+FROST RISK BASELINE COMPARISON — season 2016
+========================================================================
+
+Baselines:
+  A = temperature only (t2m < 0°C, any cereal cell)
+  B = temperature + growth stage (K-State C-646, no snow)
+  C = full model (stage + snow insulation)
+
+Risk classes: none_dormant (before green-up, C-646 not applicable),
+  none_no_exceedance (spring, t2m above stage threshold),
+  low, moderate, high.
+
+K-State C-646 thresholds are plant-level temperatures for 2-hour
+exposure. ERA5-Land 2 m air temperature overstates frost exposure,
+especially under snow cover.
+
+IMPORTANT: The April result depends strongly on the snow insulation
+assumption (5 cm depth threshold, marked ASSUMPTION). See the snow
+sensitivity analysis for how results change at 5, 10, and 20 cm.
+'Snow insulation threshold for Sivas wheat' is a funded-phase
+research question.
+
+------------------------------------------------------------------------
+Period: April 15–25 broad window (2016-04-15 to 2016-04-25)
+------------------------------------------------------------------------
+  Cell-nights: 558 (0 dormant, 558 spring)
+  Frost nights: 7
+  Min t2m (spring cells): -6.2°C
+  Mean snow depth: 0.5 cm
+
+  Baseline       dormant    no_exc       low  moderate      high
+  A                 0.0%      0.0%      3.0%     41.9%     55.0%
+  B                 0.0%     89.5%      7.2%      3.3%      0.0%
+  C                 0.0%     89.5%      7.2%      3.3%      0.0%
+  B_best            0.0%    100.0%      0.0%      0.0%      0.0%
+  B_worst           0.0%     81.7%     10.9%      7.5%      0.0%
+  C_best            0.0%    100.0%      0.0%      0.0%      0.0%
+  C_worst           0.0%     81.7%     10.9%      7.5%      0.0%
+
+------------------------------------------------------------------------
+Period: April 20–22 frost (2016-04-20 to 2016-04-22)
+------------------------------------------------------------------------
+  Cell-nights: 478 (0 dormant, 478 spring)
+  Frost nights: 2
+  Min t2m (spring cells): -6.2°C
+  Mean snow depth: 0.2 cm
+
+  Baseline       dormant    no_exc       low  moderate      high
+  A                 0.0%      0.0%      1.5%     40.4%     58.1%
+  B                 0.0%     88.9%      7.6%      3.4%      0.0%
+  C                 0.0%     88.9%      7.6%      3.4%      0.0%
+  B_best            0.0%    100.0%      0.0%      0.0%      0.0%
+  B_worst           0.0%     80.6%     11.5%      7.9%      0.0%
+  C_best            0.0%    100.0%      0.0%      0.0%      0.0%
+  C_worst           0.0%     80.6%     11.5%      7.9%      0.0%
+
+------------------------------------------------------------------------
+Per-district detail: April 15–25 broad window (best / central / worst case)
+------------------------------------------------------------------------
+  Akıncılar: 4 frost nights, min t2m -4.4°C
+    Stages — best: tillering, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Altınyayla: 2 frost nights, min t2m -4.3°C
+    Stages — best: jointing, tillering, central: jointing, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Divriği: 2 frost nights, min t2m -5.2°C
+    Stages — best: tillering, jointing, central: tillering, jointing, worst: jointing, booting, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 1%, low 4%
+    C (worst): high 0%, moderate 21%, low 15%
+  Doğanşar: 3 frost nights, min t2m -4.7°C
+    Stages — best: jointing, tillering, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 3%, low 0%
+  Gemerek: 2 frost nights, min t2m -4.6°C
+    Stages — best: tillering, jointing, central: jointing, booting, worst: jointing, booting, heading
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 22%, low 10%
+  Gölova: 3 frost nights, min t2m -4.7°C
+    Stages — best: tillering, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Gürün: 4 frost nights, min t2m -6.2°C
+    Stages — best: tillering, jointing, central: tillering, jointing, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 5%, low 21%
+    C (worst): high 0%, moderate 8%, low 21%
+  Hafik: 3 frost nights, min t2m -5.0°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 2%
+    C (worst): high 0%, moderate 0%, low 2%
+  Kangal: 3 frost nights, min t2m -5.5°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 15%, low 29%
+    C (worst): high 0%, moderate 15%, low 29%
+  Koyulhisar: 3 frost nights, min t2m -5.0°C
+    Stages — best: tillering, central: tillering, jointing, worst: tillering, jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Merkez: 2 frost nights, min t2m -4.7°C
+    Stages — best: tillering, jointing, central: jointing, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 10%, low 5%
+  Suşehri: 5 frost nights, min t2m -5.6°C
+    Stages — best: tillering, jointing, central: tillering, jointing, worst: tillering, jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Ulaş: 2 frost nights, min t2m -5.0°C
+    Stages — best: jointing, tillering, central: jointing, tillering, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 1%, low 0%
+    C (worst): high 0%, moderate 1%, low 0%
+  Yıldızeli: 3 frost nights, min t2m -3.7°C
+    Stages — best: jointing, tillering, central: jointing, tillering, booting, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 9%, low 10%
+  Zara: 7 frost nights, min t2m -6.0°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 3%, low 0%
+    C (worst): high 0%, moderate 5%, low 0%
+  İmranlı: 5 frost nights, min t2m -5.8°C
+    Stages — best: tillering, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 3%, low 20%
+    C (worst): high 0%, moderate 6%, low 28%
+  Şarkışla: 3 frost nights, min t2m -3.5°C
+    Stages — best: jointing, tillering, central: jointing, booting, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 10%
+
+------------------------------------------------------------------------
+Per-district detail: April 20–22 frost (best / central / worst case)
+------------------------------------------------------------------------
+  Akıncılar: 2 frost nights, min t2m -4.4°C
+    Stages — best: tillering, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Altınyayla: 2 frost nights, min t2m -4.3°C
+    Stages — best: jointing, tillering, central: jointing, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Divriği: 1 frost nights, min t2m -5.2°C
+    Stages — best: tillering, jointing, central: tillering, jointing, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 1%, low 4%
+    C (worst): high 0%, moderate 21%, low 15%
+  Doğanşar: 2 frost nights, min t2m -4.7°C
+    Stages — best: jointing, tillering, central: jointing, tillering, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 3%, low 0%
+  Gemerek: 2 frost nights, min t2m -4.6°C
+    Stages — best: tillering, jointing, central: jointing, booting, worst: jointing, booting, heading
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 22%, low 10%
+  Gölova: 2 frost nights, min t2m -4.7°C
+    Stages — best: tillering, central: jointing, tillering, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Gürün: 1 frost nights, min t2m -6.2°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 9%, low 37%
+    C (worst): high 0%, moderate 14%, low 37%
+  Hafik: 2 frost nights, min t2m -5.0°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 2%
+    C (worst): high 0%, moderate 0%, low 2%
+  Kangal: 2 frost nights, min t2m -5.5°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 16%, low 30%
+    C (worst): high 0%, moderate 16%, low 30%
+  Koyulhisar: 2 frost nights, min t2m -5.0°C
+    Stages — best: tillering, central: tillering, jointing, worst: tillering, jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Merkez: 2 frost nights, min t2m -4.7°C
+    Stages — best: tillering, jointing, central: jointing, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 10%, low 5%
+  Suşehri: 2 frost nights, min t2m -5.6°C
+    Stages — best: tillering, jointing, central: tillering, jointing, worst: tillering, jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 0%
+  Ulaş: 2 frost nights, min t2m -5.0°C
+    Stages — best: jointing, tillering, central: jointing, tillering, worst: jointing
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 1%, low 0%
+    C (worst): high 0%, moderate 1%, low 0%
+  Yıldızeli: 2 frost nights, min t2m -3.7°C
+    Stages — best: jointing, tillering, central: jointing, booting, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 9%, low 10%
+  Zara: 2 frost nights, min t2m -6.0°C
+    Stages — best: tillering, jointing, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 3%, low 0%
+    C (worst): high 0%, moderate 6%, low 0%
+  İmranlı: 2 frost nights, min t2m -5.8°C
+    Stages — best: tillering, central: jointing, tillering, worst: jointing, tillering
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 4%, low 26%
+    C (worst): high 0%, moderate 7%, low 37%
+  Şarkışla: 2 frost nights, min t2m -3.5°C
+    Stages — best: jointing, tillering, central: jointing, booting, worst: jointing, booting
+    C (best): high 0%, moderate 0%, low 0%
+    C (central): high 0%, moderate 0%, low 0%
+    C (worst): high 0%, moderate 0%, low 10%
+
+
+========================================================================
+INTERPRETATION NOTES
+========================================================================
+
+April 15–25 broad window:
+  Baseline A: 55% high risk.
+  Baseline B: 0% high risk.
+  Baseline C: 0% high, 3% moderate.
+  Mean snow depth: 0.5 cm.
+  CAVEAT: this result depends strongly on the snow assumption.
+
+April 20–22 frost:
+  Baseline A: 58% high risk.
+  Baseline B: 0% high risk.
+  Baseline C: 0% high, 3% moderate.
+  Mean snow depth: 0.2 cm.
+  CAVEAT: this result depends strongly on the snow assumption.
+

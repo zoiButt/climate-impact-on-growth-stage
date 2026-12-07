@@ -1,0 +1,85 @@
+================================================================================
+COMPARISON TABLE: 2016 vs 2025 SPRING FROST — Sivas Province
+================================================================================
+
+Context:
+  2016: ~40% of sown wheat area damaged (Sivas Ziraat Odasi +
+        Provincial Directorate damage assessment). Cold night 21 April 2016.
+  2025: Little cereal damage reported from April 9–13 frost
+        (Governor, Minister; Ministry April note is ambiguous).
+
+Model: 2025-calibrated GDD thresholds applied UNCHANGED to 2016
+  (out-of-sample). No S2 phenology for 2016; green-up dates from
+  GDD prediction. Cereal mask: WorldCereal 2021 (same both years).
+
+--------------------------------------------------------------------------------
+Season 2016 — April 20–22 (2016-04-20 to 2016-04-22)
+--------------------------------------------------------------------------------
+  Frost nights: 2
+  Coldest t2m:  -6.2°C
+  Mean snow:    0.2 cm
+  Dominant stage: jointing
+  Unique cereal area in frost cells: 2193 km²
+  Cereal area × nights: 2920 km²·nights
+
+  Baseline      dorm  no_exc     low     mod    HIGH
+  --------------------------------------------------
+  A               0%      0%      2%     40%     58%
+  B               0%     89%      8%      3%      0%
+  C               0%     89%      8%      3%      0%
+  B_best          0%    100%      0%      0%      0%
+  B_worst         0%     81%     12%      8%      0%
+  C_best          0%    100%      0%      0%      0%
+  C_worst         0%     81%     12%      8%      0%
+
+  C @5cm: high 0%, moderate 3%
+  C @10cm: high 0%, moderate 3%
+  C @20cm: high 0%, moderate 3%
+
+--------------------------------------------------------------------------------
+Season 2025 — April 9–13 (2025-04-09 to 2025-04-13)
+--------------------------------------------------------------------------------
+  Frost nights: 5
+  Coldest t2m:  -19.9°C
+  Mean snow:    11.4 cm
+  Dominant stage: tillering
+  Unique cereal area in frost cells: 1266 km²
+  Cereal area × nights: 5694 km²·nights
+
+  Baseline      dorm  no_exc     low     mod    HIGH
+  --------------------------------------------------
+  A               0%      0%      0%      0%    100%
+  B               0%     40%      1%     14%     46%
+  C               0%     41%     14%     45%      1%
+  B_best          0%     60%      2%     10%     29%
+  B_worst         0%     23%      1%     15%     61%
+  C_best          0%     61%     10%     29%      0%
+  C_worst         0%     24%     15%     60%      1%
+
+  C @5cm: high 1%, moderate 45%
+  C @10cm: high 39%, moderate 16%
+  C @20cm: high 45%, moderate 14%
+
+================================================================================
+SIDE-BY-SIDE SUMMARY
+================================================================================
+
+  Metric                         2016 (Apr 20-22)          2025 (Apr 9-13)          
+  --------------------------------------------------------------------------------
+  Coldest t2m                    -6.2°C                    -19.9°C                  
+  Mean snow depth                0.2 cm                    11.4 cm                  
+  Dominant stage                 jointing                  tillering                
+  A (temp only) high %           58%                       100%                     
+  B (stage, no snow) high %      0%                        46%                      
+  C (stage + snow) high %        0%                        1%                       
+
+Reported outcome:
+  2016: ~40% of sown wheat area damaged (Sivas Ziraat Odasi +
+        Provincial Directorate frost damage assessment)
+  2025: Little cereal damage reported from April frost
+
+NOTE: This comparison describes what the model outputs show.
+It does not prove causation. Differences in snow cover, growth
+stage, and temperature severity all contribute. The snow
+insulation assumption (5 cm) strongly affects the C baseline.
+

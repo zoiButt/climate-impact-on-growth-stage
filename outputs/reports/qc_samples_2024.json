@@ -1,0 +1,49 @@
+{
+  "era5_sample": {
+    "rows": 720,
+    "first_utc": "2024-05-01 00:00:00+00:00",
+    "last_utc": "2024-05-30 23:00:00+00:00",
+    "regular_hourly": true,
+    "expected_hours": 744,
+    "missing_timestamps": 24,
+    "missing_timestamp_range": [
+      "2024-05-31 00:00:00+00:00",
+      "2024-05-31 23:00:00+00:00"
+    ],
+    "nan_runs": {
+      "t2m_celsius": [
+        {
+          "from": "2024-05-21 00:00:00+00:00",
+          "to": "2024-05-30 23:00:00+00:00",
+          "hours": 240
+        }
+      ]
+    },
+    "dewpoint_above_temp_rows": 0,
+    "negative_precip_rows": 10,
+    "precip_decreases_within_day": 240,
+    "precip_interpretation": "hourly totals",
+    "t2m_min_c": 0.6091000000000122,
+    "hours_t2m_below_0c": 0,
+    "has_coordinates": false
+  },
+  "sentinel2_sample": {
+    "rows": 26,
+    "unique_dates": 15,
+    "dates_with_multiple_scenes": 11,
+    "first_date": "2024-03-05",
+    "last_date": "2024-06-28",
+    "max_gap_days": 20,
+    "ndvi_range": [
+      0.1934021721696028,
+      0.3998032475754692
+    ],
+    "evi_range": [
+      0.1150563488150956,
+      0.29615564738965
+    ],
+    "ndvi_peak_date": "2024-05-29",
+    "out_of_range_rows": 0,
+    "has_cloud_or_pixel_count_columns": false
+  }
+}

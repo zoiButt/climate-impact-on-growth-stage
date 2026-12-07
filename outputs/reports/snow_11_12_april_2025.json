@@ -1,0 +1,172 @@
+{
+  "period_utc": "2025-04-11T18:00 to 2025-04-12T06:00",
+  "period_local": "2025-04-11 21:00 to 2025-04-12 09:00 (Europe/Istanbul)",
+  "notes": [
+    "ERA5-Land snow depth and cover are model estimates on a ~9 km grid, not field-level observations.",
+    "Snow cover is the fraction of the grid cell covered by snow, not the fraction of any individual field.",
+    "Snow depth is physical thickness (EE band snow_depth), NOT snow depth water equivalent.",
+    "Values are from ERA5-Land reanalysis and may differ from ground measurements."
+  ],
+  "province_summary": {
+    "snow_depth_mean_cm": 12.2,
+    "snow_depth_max_cm": 109.1,
+    "snow_cover_mean_pct": 83.8,
+    "snow_cover_max_pct": 100.0,
+    "t2m_min_c": -19.9
+  },
+  "per_district": [
+    {
+      "district": "Akıncılar",
+      "cells": 7,
+      "snow_depth_mean_cm": 18.0,
+      "snow_depth_max_cm": 26.1,
+      "snow_cover_mean_pct": 99.9,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -12.3
+    },
+    {
+      "district": "Altınyayla",
+      "cells": 8,
+      "snow_depth_mean_cm": 6.9,
+      "snow_depth_max_cm": 7.3,
+      "snow_cover_mean_pct": 68.7,
+      "snow_cover_max_pct": 73.2,
+      "t2m_min_c": -19.1
+    },
+    {
+      "district": "Divriği",
+      "cells": 34,
+      "snow_depth_mean_cm": 7.5,
+      "snow_depth_max_cm": 12.1,
+      "snow_cover_mean_pct": 72.8,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -14.4
+    },
+    {
+      "district": "Doğanşar",
+      "cells": 5,
+      "snow_depth_mean_cm": 18.8,
+      "snow_depth_max_cm": 22.6,
+      "snow_cover_mean_pct": 100.0,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -14.1
+    },
+    {
+      "district": "Gemerek",
+      "cells": 18,
+      "snow_depth_mean_cm": 7.8,
+      "snow_depth_max_cm": 10.9,
+      "snow_cover_mean_pct": 76.6,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -19.1
+    },
+    {
+      "district": "Gölova",
+      "cells": 7,
+      "snow_depth_mean_cm": 20.2,
+      "snow_depth_max_cm": 26.9,
+      "snow_cover_mean_pct": 99.9,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -9.6
+    },
+    {
+      "district": "Gürün",
+      "cells": 38,
+      "snow_depth_mean_cm": 6.4,
+      "snow_depth_max_cm": 8.7,
+      "snow_cover_mean_pct": 63.7,
+      "snow_cover_max_pct": 86.6,
+      "t2m_min_c": -19.5
+    },
+    {
+      "district": "Hafik",
+      "cells": 22,
+      "snow_depth_mean_cm": 12.7,
+      "snow_depth_max_cm": 18.8,
+      "snow_cover_mean_pct": 97.5,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -14.4
+    },
+    {
+      "district": "Kangal",
+      "cells": 36,
+      "snow_depth_mean_cm": 6.5,
+      "snow_depth_max_cm": 7.9,
+      "snow_cover_mean_pct": 64.1,
+      "snow_cover_max_pct": 79.4,
+      "t2m_min_c": -18.8
+    },
+    {
+      "district": "Koyulhisar",
+      "cells": 18,
+      "snow_depth_mean_cm": 45.9,
+      "snow_depth_max_cm": 109.1,
+      "snow_cover_mean_pct": 100.0,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -13.7
+    },
+    {
+      "district": "Merkez",
+      "cells": 36,
+      "snow_depth_mean_cm": 9.2,
+      "snow_depth_max_cm": 14.1,
+      "snow_cover_mean_pct": 88.5,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -16.2
+    },
+    {
+      "district": "Suşehri",
+      "cells": 13,
+      "snow_depth_mean_cm": 24.5,
+      "snow_depth_max_cm": 60.7,
+      "snow_cover_mean_pct": 99.4,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -13.8
+    },
+    {
+      "district": "Ulaş",
+      "cells": 12,
+      "snow_depth_mean_cm": 7.7,
+      "snow_depth_max_cm": 8.9,
+      "snow_cover_mean_pct": 76.7,
+      "snow_cover_max_pct": 89.0,
+      "t2m_min_c": -15.4
+    },
+    {
+      "district": "Yıldızeli",
+      "cells": 41,
+      "snow_depth_mean_cm": 10.2,
+      "snow_depth_max_cm": 13.2,
+      "snow_cover_mean_pct": 95.2,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -17.2
+    },
+    {
+      "district": "Zara",
+      "cells": 27,
+      "snow_depth_mean_cm": 14.5,
+      "snow_depth_max_cm": 34.9,
+      "snow_cover_mean_pct": 92.8,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -14.4
+    },
+    {
+      "district": "İmranlı",
+      "cells": 16,
+      "snow_depth_mean_cm": 15.8,
+      "snow_depth_max_cm": 26.3,
+      "snow_cover_mean_pct": 99.6,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -12.9
+    },
+    {
+      "district": "Şarkışla",
+      "cells": 24,
+      "snow_depth_mean_cm": 8.4,
+      "snow_depth_max_cm": 11.2,
+      "snow_cover_mean_pct": 82.0,
+      "snow_cover_max_pct": 100.0,
+      "t2m_min_c": -19.9
+    }
+  ]
+}

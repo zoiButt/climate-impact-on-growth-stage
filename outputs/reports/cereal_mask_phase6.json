@@ -1,0 +1,61 @@
+{
+  "phase": 6,
+  "description": "WorldCereal 2021 winter-cereals mask for Sivas Province",
+  "source": "ESA/WorldCereal/2021/MODELS/v100, product=wintercereals, band=classification",
+  "method": {
+    "cell_fraction": "EE reduceRegions at native ~10 m CRS over cell-province intersection polygons. Two-band image: cereal_binary (img.eq(100).unmask(0)) + ee.Image(1). cereal_fraction = cereal_pixel_sum / total_pixel_sum.",
+    "cell_area": "cereal_area_km2 = cereal_fraction x intersection_area_km2 (EPSG:6933)",
+    "district_area": "Direct EE reduceRegions over district polygons (not cell sums)"
+  },
+  "coverage": {
+    "total_province_cells": 362,
+    "total_districts": 17,
+    "pixel_density_per_km2": {"min": 14928, "max": 15260, "mean": 15119},
+    "note": "Uniform pixel density across all districts confirms full mosaic coverage, including eastern districts (Divrigi, Imranli, Golova, Akincilar)."
+  },
+  "district_summary": [
+    {"district": "Akincilar",   "area_km2": 452.8,  "cereal_area_km2": 55.5,  "cereal_share": 0.1226, "cereal_pixels": 844046,  "total_pixels": 6881824},
+    {"district": "Altinyayla",  "area_km2": 574.5,  "cereal_area_km2": 117.4, "cereal_share": 0.2044, "cereal_pixels": 1764311, "total_pixels": 8633732},
+    {"district": "Divrigi",     "area_km2": 2703.6, "cereal_area_km2": 51.4,  "cereal_share": 0.019,  "cereal_pixels": 773470,  "total_pixels": 40688348},
+    {"district": "Dogansar",    "area_km2": 372.6,  "cereal_area_km2": 0.4,   "cereal_share": 0.0009, "cereal_pixels": 5358,    "total_pixels": 5672705},
+    {"district": "Gemerek",     "area_km2": 1304.7, "cereal_area_km2": 195.0, "cereal_share": 0.1494, "cereal_pixels": 2931250, "total_pixels": 19614142},
+    {"district": "Golova",      "area_km2": 290.9,  "cereal_area_km2": 18.0,  "cereal_share": 0.0618, "cereal_pixels": 273252,  "total_pixels": 4420867},
+    {"district": "Gurun",       "area_km2": 2669.8, "cereal_area_km2": 176.3, "cereal_share": 0.066,  "cereal_pixels": 2631461, "total_pixels": 39854276},
+    {"district": "Hafik",       "area_km2": 1848.1, "cereal_area_km2": 53.5,  "cereal_share": 0.0289, "cereal_pixels": 811296,  "total_pixels": 28032913},
+    {"district": "Kangal",      "area_km2": 3223.2, "cereal_area_km2": 456.5, "cereal_share": 0.1416, "cereal_pixels": 6852762, "total_pixels": 48382312},
+    {"district": "Koyulhisar",  "area_km2": 996.1,  "cereal_area_km2": 8.3,   "cereal_share": 0.0084, "cereal_pixels": 127111,  "total_pixels": 15200272},
+    {"district": "Merkez",      "area_km2": 3335.3, "cereal_area_km2": 237.3, "cereal_share": 0.0711, "cereal_pixels": 3589127, "total_pixels": 50448273},
+    {"district": "Susehri",     "area_km2": 986.0,  "cereal_area_km2": 61.2,  "cereal_share": 0.062,  "cereal_pixels": 930917,  "total_pixels": 15006898},
+    {"district": "Ulas",        "area_km2": 1215.1, "cereal_area_km2": 192.7, "cereal_share": 0.1586, "cereal_pixels": 2902492, "total_pixels": 18300311},
+    {"district": "Yildizeli",   "area_km2": 2735.3, "cereal_area_km2": 192.8, "cereal_share": 0.0705, "cereal_pixels": 2922296, "total_pixels": 41468657},
+    {"district": "Zara",        "area_km2": 2617.6, "cereal_area_km2": 53.7,  "cereal_share": 0.0205, "cereal_pixels": 814104,  "total_pixels": 39651851},
+    {"district": "Imranli",     "area_km2": 1215.0, "cereal_area_km2": 7.4,   "cereal_share": 0.0061, "cereal_pixels": 111878,  "total_pixels": 18401637},
+    {"district": "Sarkisla",    "area_km2": 2056.1, "cereal_area_km2": 315.0, "cereal_share": 0.1532, "cereal_pixels": 4743726, "total_pixels": 30960181}
+  ],
+  "totals": {
+    "cell_sum_km2": 2193,
+    "district_sum_km2": 2192.4,
+    "province_area_km2": 28597,
+    "cereal_share_of_province": 0.077
+  },
+  "comparison_with_official_data": {
+    "worldcereal_2021_winter_cereals_km2": 2193,
+    "official_wheat_barley_km2": "~3850-3900",
+    "official_source": "Sivas Ziraat Odasi / Il Tarim ve Orman Mudurlugu statements on wheat + barley sown area",
+    "gap_km2": "~1650-1700",
+    "possible_reasons": [
+      "Year mismatch: WorldCereal map is from 2021 growing season, official figures are more recent. Sown areas vary year to year.",
+      "Spring barley not captured: WorldCereal 2021 has no spring cereals product for Sivas (checked: <1% AEZ overlap). Spring-sown barley/wheat is excluded from our mask.",
+      "Model classification error: WorldCereal is a satellite-derived product with commission/omission errors. Small or fragmented fields may be missed at 10 m resolution.",
+      "Definition mismatch: official figures may include intended/planned sown area rather than remotely sensed actual crop presence.",
+      "Spatial coverage: WorldCereal processes images per AEZ; any AEZ boundary artefacts could exclude fringe areas, though our pixel density check shows uniform coverage."
+    ],
+    "note": "We do not claim which reason is the main cause. The gap should be acknowledged as a known limitation in any presentation."
+  },
+  "classification_band_note": {
+    "ee_catalog_url": "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCereal_2021_MODELS_v100",
+    "values": "0 = other (not target crop), 100 = winter cereal",
+    "catalog_quote": "Classification: 0 or 100. Typically we'd want to mask the 'other' class (value 0) in the images.",
+    "nodata_handling": "Our code uses img.eq(100).unmask(0), which maps value 100 to 1, value 0 to 0, and nodata to 0. Combined with ee.Image(1) for total pixel count, cereal_fraction = cereal_sum / total_sum correctly gives the fraction of total land that is winter cereal, regardless of whether nodata represents no-coverage or not-cropland."
+  }
+}

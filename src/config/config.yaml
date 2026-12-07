@@ -1,0 +1,725 @@
+# Sivas wheat & barley spring-frost early-warning prototype
+# All settings live here. Code reads this file; no paths or dates are hard-coded elsewhere.
+
+project:
+  name: sivas_frost_project
+  crops: [wheat, barley]          # treated together on the map; separate growth calendars later
+
+season: 2025                        # spring year — set to e.g. 2016 for backtest; dates/paths derived in settings.py
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  external: data/external
+  figures: outputs/figures
+  reports: outputs/reports
+  manifest: data/raw/manifest.jsonl   # one JSON line per download
+
+aoi:
+  province_name: Sivas
+  expected_district_count: 17         # 16 districts + Merkez (blueprint said 16; verified 17)
+  boundaries:
+    source: geoBoundaries gbOpen (OpenStreetMap), ODbL 1.0
+    adm1_url: https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/TUR/ADM1/geoBoundaries-TUR-ADM1.geojson
+    adm2_url: https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/TUR/ADM2/geoBoundaries-TUR-ADM2.geojson
+    province_file: data/external/sivas_province.geojson
+    districts_file: data/external/sivas_districts.geojson
+  buffer_deg: 0.1                     # one ERA5-Land cell, avoids clipping edge cells
+
+time:
+  utc: true                           # all stored timestamps are UTC
+  local_tz: Europe/Istanbul           # UTC+3, used only for derived local-time columns
+
+era5_land:
+  ee_collection: ECMWF/ERA5_LAND/HOURLY
+  pilot_start: "2025-02-01T00:00:00"  # inclusive
+  pilot_end: "2025-07-01T00:00:00"    # EXCLUSIVE -> last hour is 2025-06-30 23:00 UTC
+  # blueprint name -> Earth Engine band name (raw units kept on download)
+  variables:
+    t2m:   {band: temperature_2m,                 units: K}
+    d2m:   {band: dewpoint_temperature_2m,        units: K}
+    skt:   {band: skin_temperature,               units: K}
+    stl1:  {band: soil_temperature_level_1,       units: K}
+    swvl1: {band: volumetric_soil_water_layer_1,  units: m3 m-3}
+    u10:   {band: u_component_of_wind_10m,        units: m s-1}
+    v10:   {band: v_component_of_wind_10m,        units: m s-1}
+    tp:    {band: total_precipitation_hourly,     units: m}   # hourly total, NOT the daily-accumulated band
+  download_chunk: month               # one NetCDF per month keeps requests small
+
+  # Preseason — t2m only for GDD calculation (Sep 2024 – Jan 2025)
+  preseason_start: "2024-09-01T00:00:00"  # inclusive
+  preseason_end: "2025-02-01T00:00:00"    # EXCLUSIVE -> last hour is 2025-01-31 23:00 UTC
+  preseason_raw_dir: data/raw/era5_land_preseason
+  preseason_variables:
+    t2m: {band: temperature_2m, units: K}
+
+  # Snow variables — downloaded separately into data/raw/era5_land_snow/
+  snow_variables:
+    sd:    {band: snow_depth,  units: m}        # metres of snow
+    snowc: {band: snow_cover,  units: "%"}        # percent (0 = none, 100 = full)
+
+preprocessing:
+  output_file: data/interim/era5land_sivas_2025_hourly.nc
+  dem_file: data/external/sivas_dem_glo30.nc
+  kelvin_offset: 273.15
+  temperature_vars: [t2m, d2m, skt, stl1]   # K -> degC
+  celsius_suffix: _c                          # t2m -> t2m_c
+  precipitation:
+    raw_var: tp
+    derived_var: tp_mm
+    factor: 1000.0           # m -> mm/h
+    units: mm h-1
+    neg_clip_threshold: -1e-6  # clip values > this to 0; fail if more negative
+  wind:
+    u_var: u10
+    v_var: v10
+    speed_var: ws10
+    speed_units: m s-1
+    dir_var: wdir10
+    dir_units: deg
+    calm_threshold: 0.0              # ws10 == 0 -> wdir = NaN
+  relative_humidity:
+    derived_var: rh2m
+    units: "%"
+    max_clip: 100.0
+    # Magnus formula coefficients (Alduchov & Eskridge, 1996)
+    magnus_a: 17.625
+    magnus_b: 243.04        # degC
+    citation: "Alduchov, O.A. and Eskridge, R.E., 1996: Improved Magnus Form Approximation of Saturation Vapor Pressure. J. Appl. Meteor., 35, 601-609."
+  snow:
+    snow_raw_dir: data/raw/era5_land_snow
+    depth_raw_var: sd                     # short name in raw files (EE band: snow_depth)
+    depth_interim_var: snow_depth         # renamed in interim to avoid confusion with ECMWF CDS "sd" = water equivalent
+    depth_derived_var: snow_depth_cm      # physical snow depth converted m -> cm
+    depth_factor: 100.0                   # m -> cm
+    depth_units: cm
+    cover_raw_var: snowc                  # short name in raw files (EE band: snow_cover)
+    cover_interim_var: snow_cover         # renamed for clarity in interim
+    cover_derived_var: snow_cover_pct     # percent (0-100)
+    cover_factor: 1.0                     # already in %, keep as-is
+    cover_units: "%"
+    note: >
+      EE band snow_depth is physical snow thickness (m), NOT water equivalent.
+      The separate EE band snow_depth_water_equivalent was not downloaded.
+      See https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY
+
+frost_detection:
+  input_file: data/interim/era5land_sivas_2025_hourly.nc
+  output_dir: data/processed
+  threshold_var: t2m_c                    # variable used for frost detection
+  frost_threshold: 0.0                    # degC — below this counts as frost
+  merge_gap_hours: 2                      # merge two frost runs separated by <= this many hours
+  intensity_levels: [0, -2, -4, -6, -8]   # meteorological intensity classes (degC)
+  intensity_note: "Meteorological intensity classes, NOT crop damage thresholds"
+  night_start_local: 18                   # 6 PM local = start of "night"
+  night_end_local: 6                      # 6 AM local = end of "night"
+  utc_offset_hours: 3                     # Europe/Istanbul = UTC+3 (fixed)
+
+cereal_mask:
+  ee_collection: ESA/WorldCereal/2021/MODELS/v100
+  product: wintercereals
+  band: classification
+  cereal_value: 100                       # pixel value = winter cereal present
+  reference_tif: data/external/sivas_worldcereal_2021_wintercereals_100m.tif  # viewing only, NOT for area calc
+  reference_scale: 100                    # metres — coarsened for file size, not for analysis
+  native_scale: 10                        # metres — used for reduceRegions (actual analysis)
+  output_cells: data/processed/cereal_cells.nc
+  output_district: data/processed/district_cereal_area.csv
+  area_crs: "EPSG:6933"                  # World Cylindrical Equal Area for km2 calculations
+  classification_values: "0 = other (not target crop), 100 = winter cereal; nodata = no mosaic coverage"
+  spring_cereals_available: false
+  spring_cereals_note: >
+    Checked EE collection ESA/WorldCereal/2021/MODELS/v100 filtered to product=springcereals
+    and Sivas bounding box [35.75, 38.35, 38.15, 40.75]. One image found (AEZ 22190), but its
+    footprint (lon 6.4-36.0, lat 40.5-61.3) overlaps <1% of the Sivas box (intersection area
+    0.052 deg2 out of 5.76 deg2). The image has zero valid pixels at Sivas centre (37E, 39.75N)
+    and east (38E, 39.5N). Effectively no spring cereals product exists for Sivas.
+  limitation: >
+    WorldCereal 2021 winter-cereals mask only. No spring cereals product for Sivas.
+    Spring-sown barley/wheat is not captured. Mask is from 2021, not 2025.
+
+sentinel2:
+  # --- Sentinel-2 NDVI/EVI time series over cereal mask (Phase 8) ---
+  sr_collection: COPERNICUS/S2_SR_HARMONIZED
+  cloud_score_collection: GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED
+  cloud_score_band: cs_cdf           # cumulative clear-sky probability [0–1]
+  cloud_score_threshold: 0.60        # keep pixels with cs_cdf >= this
+  cloud_score_citation: >
+    Google Cloud Score+ S2_HARMONIZED V1. Thresholds 0.50–0.65 recommended.
+    https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED
+
+  # Snow masking via SCL (Scene Classification Layer)
+  scl_band: SCL
+  scl_snow_value: 11                 # SCL class 11 = snow/ice
+  scl_citation: >
+    Sentinel-2 L2A Scene Classification Layer: class 11 = snow/ice.
+    ESA Sen2Cor processor, using NDSI (B3 vs B11).
+
+  # Date range: full crop cycle (emergence through harvest)
+  start: "2024-09-01"               # inclusive (see autumn emergence)
+  end: "2025-09-01"                 # exclusive → last date 2025-08-31
+
+  # Bands for NDVI and EVI
+  nir_band: B8                       # 10 m
+  red_band: B4                       # 10 m
+  blue_band: B2                      # 10 m
+
+  # Reduction scale
+  reduce_scale_m: 100                # metres; accurate for district means, ~100x faster than 10 m
+  reduce_scale_limitation: >
+    District NDVI/EVI means are computed at 100 m, not native 10 m.
+    Sub-pixel heterogeneity is lost, but the effect on district-level
+    means is negligible (100 m vs 10 m changes mean NDVI by < 0.01).
+    At 100 m each pixel can mix cereal and non-cereal surfaces at field
+    edges, so per-date NDVI values include some non-cereal signal.
+    This is acceptable for district-scale analysis but not for
+    pixel-level crop monitoring.
+
+  # Minimum clear-pixel share to keep a date/district observation
+  min_clear_share: 0.30              # drop district/date rows with < 30% clear cereal pixels
+
+  # 2025 cereal behavior check — applied PER PIXEL in Earth Engine BEFORE district reduction.
+  # Removes fallow, failed-crop, and non-cereal pixels from the 2021 WorldCereal mask.
+  cereal_check:
+    enabled: true
+    # Per pixel, using all clear+snow-free S2 scenes:
+    #   peak  = max NDVI between peak_start and peak_end
+    #   late  = median NDVI in August 2025
+    #   pixel passes if: peak >= peak_ndvi_min AND (peak - late) >= decline_from_peak
+    #                     AND pixel is a 2021 cereal pixel
+    peak_ndvi_min: 0.35
+    peak_start: "2025-04-15"
+    peak_end: "2025-07-15"
+    late_start: "2025-08-01"
+    late_end: "2025-08-31"
+    decline_from_peak: 0.15
+    note: >
+      Applied per pixel in EE, not on district means. Filters out fallow, failed crops,
+      and non-cereal land use on 2021-mask pixels. Report kept share per district.
+    output_tif: data/external/sivas_cereal_check_2025_100m.tif
+    output_csv: data/processed/cereal_check_2025.csv
+    asset_id: projects/{EE_PROJECT}/assets/sivas_cereal_mask_2025_v2
+    asset_note: >
+      v2: exported in WorldCereal native CRS + crsTransform (not crs + scale)
+      so pixel grid aligns exactly with the 2021 mask.
+      v1 (sivas_cereal_mask_2025) used EPSG:4326 at 10 m, which created a
+      slightly different pixel grid and caused kept > total in stats.
+      Current per-date NDVI outputs were produced with v1; the grid mismatch
+      has negligible effect on 100 m district means.
+
+  # Phenology detection parameters
+  phenology:
+    smoothing_method: savgol          # Savitzky-Golay
+    savgol_window: 5                  # window length (must be odd, in observations)
+    savgol_polyorder: 2
+    greenup_ndvi_threshold: 0.25      # NDVI crossing this on ascending limb = green-up
+    greenup_citation: >
+      Green-up = first date NDVI crosses a rising threshold. Threshold-based method
+      following White et al. (1997): "A continental phenology model for monitoring
+      vegetation responses to interannual climatic variability." Global Biogeochemical Cycles.
+    peak_method: max                  # maximum of smoothed NDVI
+    peak_citation: >
+      Peak = date of maximum smoothed NDVI. Simple maximum approach. Note: Zhang et al.
+      (2003, "Monitoring vegetation phenology using MODIS", Remote Sens Environ) uses
+      curvature-based transition dates for start/end of season, NOT max NDVI for the peak.
+      We cite Zhang only for the general MODIS phenology framework.
+    senescence_method: decline_from_peak   # first date NDVI drops N below peak
+    senescence_decline: 0.10          # NDVI units below peak
+    senescence_citation: >
+      Senescence onset = first date after peak where NDVI drops by a fixed threshold.
+      Empirical approach. Zhang et al. (2003) uses curvature of a fitted logistic for
+      the same purpose; our threshold method is simpler and sufficient at district scale.
+    end_of_season_method: sharp_drop   # largest single-step NDVI drop after senescence
+    end_of_season_citation: >
+      End of season = date of sharpest NDVI decline after senescence onset,
+      marking maturity/drying — NOT combine harvest. Ministry reports Sivas
+      harvest in July; this NDVI drop is typically in June.
+      Empirical marker, no published source.
+
+  # Output files
+  output_csv: data/processed/sentinel2_ndvi_district.csv
+  ndvi_table_asset: projects/{EE_PROJECT}/assets/sivas_s2_ndvi_district_v2
+  phenology_csv: data/processed/ndvi_phenology.csv
+
+ministry_phenology:
+  reports_dir: data/external/reports
+  file_pattern: "ministry_phenology_*.xlsx"
+  output_csv: data/external/reports/sivas_phenology_2024_25.csv
+  source: >
+    T.C. Tarim ve Orman Bakanligi, Iklim, Fenolojik Durum ve Sulama Izleme
+    Istatistikleri, Tablo-1 Il Duzeyi Fenolojik Gozlem Raporu
+    (istatistik.tarimorman.gov.tr)
+  province: "SİVAS"
+  role: >
+    INDEPENDENT VALIDATION ONLY — not for calibrating the growth model.
+    Official Sivas stages: Mar=2-3 leaves, Apr=tillering/stem elongation,
+    May=stem elongation/heading, Jun=heading/ripening, Jul=ripening/harvest.
+  notes:
+    spring_sowing: >
+      Jan 2025 report confirms spring sowing in high-altitude districts
+      (sown Apr-May 2025). WorldCereal winter-cereal mask misses these.
+    april_frost: >
+      April 2025 report contains double negative: "zirai don olayindan
+      hububatin etkilenmedigi gozlemlenmemistir". Probably means cereals
+      were NOT affected; verify with Turkish speaker before quoting.
+    sarkisla_yield_loss: >
+      July 2025 report: Sarkisla had 20-40% yield loss from cold earlier
+      months and lack of spring rain — mixed-cause (frost + drought),
+      not a pure frost label.
+    altinyayla_spring_crops: >
+      June/July 2025 reports: Altinyayla spring sowings suffered from low
+      rain, low temperature, limited sunshine — reduced plant height and
+      grain set/yield.
+
+growth_stage:
+  # --- Calibration method: scaled thermal time ---
+  # GDD base 0 C accumulated from 1 January 2025 (not from sowing).
+  # Two-anchor interpolation from satellite (Sentinel-2 NDVI) phenology:
+  #   Anchor 1: NDVI green-up = approx. end of tillering / start of stem elongation
+  #   Anchor 2: NDVI peak = approx. heading to early flowering (maximum canopy cover)
+  # Booting and flowering interpolated/extrapolated using USA-NPN relative spacing.
+  # End of season from NDVI end-of-season date (sharpest decline after senescence).
+  #
+  # Wheat and barley use ONE combined cereal calendar — satellite cannot separate them.
+  # This is a known limitation; barley typically develops earlier.
+
+  calibration:
+    method: two_anchor_interpolation
+    min_cereal_area_km2: 20.0    # districts below this excluded from calibration
+    low_confidence_districts:
+      - Doğanşar     # 0.4 km2, spurious Jan green-up
+      - İmranlı      # 7.4 km2
+      - Koyulhisar   # 8.3 km2, spurious Jan green-up
+      - Gölova       # 18.0 km2
+    anchor_greenup_stage: "approx. end of tillering / start of stem elongation (jointing)"
+    anchor_greenup_citation: >
+      Meroni, M., d'Andrimont, R., Vrieling, A., Fasbender, D., Lemoine, G.,
+      Rembold, F., Seguini, L. and Verhegghen, A., 2021. Comparing land surface
+      phenology of major European crops as derived from SAR and multispectral data
+      of Sentinel-1 and -2. Remote Sensing of Environment, 253, 112232.
+      DOI: 10.1016/j.rse.2020.112232.
+      Table 4: NDVI SOS50 for winter wheat associated with BBCH 31 (early stem
+      elongation), temporal difference +10.0 days.
+    anchor_peak_stage: "approx. booting to heading (maximum canopy cover)"
+    anchor_peak_citation: >
+      Gao, Z., 2024. Extraction and spatio-temporal analysis of phenological
+      dates of winter wheat in north Henan Province of China from 2003 to 2018
+      based on MODIS NDVI time series. PLOS ONE, 19(4), e0300486.
+      DOI: 10.1371/journal.pone.0300486.
+      Section 5.1.2: "the peak of winter wheat NDVI occurs at the booting stage"
+      (mean NDVI 0.9109 at booting vs 0.8885 at heading).
+      NOTE: Other studies place peak NDVI at heading (BBCH 51); the exact stage
+      varies by region and variety. We label this "approx. booting to heading".
+    removed_citations:
+      - >
+        Sakamoto et al. (2005) RSE — originally cited for green-up mapping but
+        the paper studies RICE, not winter wheat. Removed.
+      - >
+        Pan et al. (2015) Field Crops Research — could not locate this paper
+        with the claimed winter wheat green-up content. Removed.
+      - >
+        Wardlow et al. (2007) RSE — about crop CLASSIFICATION, does not map
+        NDVI peak to heading stage for winter wheat. Removed.
+    # USA-NPN reference thresholds (winter wheat, base 0 C from Jan 1)
+    # Used ONLY for relative spacing of intermediate stages
+    npn_jointing: 47
+    npn_booting: 186
+    npn_heading: 292
+    npn_flowering: 389
+    npn_citation: >
+      USA National Phenology Network (USA-NPN) winter wheat GDD thresholds,
+      base 0 C from January 1. Used ONLY for relative spacing between stages
+      (two-anchor interpolation), NOT as absolute thresholds.
+    scaling_note: >
+      Booting and flowering thresholds are computed by scaling the USA-NPN
+      relative spacing to match the two Sivas anchors. This is a SCALING
+      ASSUMPTION, not an observed correspondence. The assumption is that the
+      relative thermal time between stages is similar across environments,
+      even if the absolute GDD values differ.
+
+  # --- Calibrated GDD thresholds (from 2025 satellite phenology) ---
+  # These are the output of calibrate_thresholds() using 2025 Sentinel-2
+  # NDVI phenology + ERA5-Land daily temperatures.  Fixed for the prototype;
+  # forecast / hindcast modes read these instead of re-running calibration.
+  calibrated_thresholds:
+    jointing: 214      # median GDD at S2 green-up across 13 reliable districts
+    booting: 465
+    heading: 655
+    flowering: 830
+    end_of_season: 1067
+
+  # --- Sowing dates (metadata only, NOT used for GDD accumulation) ---
+  sowing_dates:
+    wheat:
+      autumn: "2024-09-27"       # midpoint of 15 Sep – 10 Oct window
+      spring: "2025-04-15"       # placeholder for high-altitude spring sowing
+      citation: >
+        TODAB (Tohumcular ve Tohumculuk Kuruluslari Alt Birligi), Ch.4 "Bugday ve
+        Arpa Tarimi": wheat sowing window 15 Sep – 10 Oct for Central Anatolia.
+        No Sivas-specific source found; Central Anatolia values used.
+        Spring sowing date is a placeholder — Ministry Jan 2025 report confirms
+        spring sowing in Sivas highlands (Apr-May), but no calibration data.
+      sivas_specific: false
+    note: >
+      Sowing dates are recorded as metadata but NOT used for GDD accumulation.
+      GDD is accumulated from 1 January (conventional for winter wheat systems).
+
+  # --- Spring-sown scenario (placeholder, NOT calibrated) ---
+  spring_sown:
+    enabled: false
+    note: >
+      Sivas has spring-sown wheat/barley in high-altitude districts (sown Apr-May;
+      Ministry Jan 2025 report). The WorldCereal 2021 winter-cereal mask misses
+      these entirely. A spring-sowing growth model needs separate calibration
+      with spring-crop NDVI data (not available in this prototype).
+
+  # --- GDD parameters ---
+  gdd:
+    base_temp_c: 0.0
+    accumulation_start: "2025-01-01"
+    method: "max(0, (Tmax + Tmin) / 2 - Tbase) per UTC day, from Jan 1"
+    citation: >
+      McMaster, G.S. and Wilhelm, W.W., 1997. Growing degree-days: one equation,
+      two interpretations. Agricultural and Forest Meteorology, 87(4), pp.291-300.
+
+  # --- Critical frost temperatures per stage (degC) ---
+  # These are for 2-hour exposure; shorter frosts may cause less damage.
+  # Stage names mapped from K-State terminology to our calibrated stages.
+  # Critical temperatures from K-State C-646 (exact stage names from publication).
+  # These are for 2-hour exposure at plant/crown level, NOT 2 m air temperature.
+  frost_sensitivity:
+    wheat:
+      tillering: -11.0            # C-646: 12 F
+      jointing: -4.4              # C-646: 24 F
+      boot: -2.2                  # C-646: 28 F
+      heading: -1.1               # C-646: 30 F
+      flowering: -1.1             # C-646: 30 F
+      citation: >
+        Shroyer, J.P., Mikesell, M.E. and Paulsen, G.M., 1995. Spring Freeze
+        Injury to Kansas Wheat. Kansas State University, C-646.
+    barley:
+      tillering: -11.0
+      jointing: -4.4
+      boot: -2.2
+      heading: -1.1
+      flowering: -1.1
+      citation: >
+        No barley-specific equivalent of K-State C-646 exists. Barley is MORE
+        susceptible than wheat at reproductive stages (Penn State Extension; NDSU
+        Extension). Using wheat values as a conservative assumption — actual barley
+        thresholds are likely warmer (less negative), so risk is understated.
+      assumption: "Wheat thresholds used for barley; understates barley risk"
+
+  # --- Limitations ---
+  limitations:
+    - "One combined cereal calendar — satellite cannot separate wheat from barley"
+    - "Barley typically develops earlier; using combined calendar understates barley risk"
+    - "No vernalization requirement modeled"
+    - "No photoperiod response modeled"
+    - "No variety differences (cultivar-generic thresholds)"
+    - "GDD base 0 degC from Jan 1 counts cold-season days with minimal growth"
+    - "Booting and flowering thresholds are scaled from USA-NPN, not observed"
+    - "Spring-sown cereals not modeled (no calibration data)"
+    - "Barley frost sensitivity uses wheat values (conservative assumption)"
+    - "Green-up detection sensitive to noise in low-cereal-area districts"
+
+  # --- I/O ---
+  input_interim: data/interim/era5land_sivas_2025_hourly.nc
+  preseason_raw_dir: data/raw/era5_land_preseason
+  output_daily: data/processed/growth_stage_daily.csv
+  output_summary: data/processed/growth_stage_summary.csv
+  output_loo_validation: data/processed/growth_stage_loo_validation.csv
+  output_ministry_comparison: data/processed/growth_stage_ministry_comparison.csv
+  frost_events_file: data/processed/frost_events.csv
+
+# =====================================================================
+# Phase 9: Frost Risk Score
+# =====================================================================
+risk_score:
+  # Night window (local time, crosses midnight)
+  night_start_local: 18          # 6 PM local
+  night_end_local: 9             # 9 AM local next day
+  utc_offset_hours: 3            # Europe/Istanbul = UTC+3
+
+  # Spring-only scope: K-State C-646 is a SPRING freeze table.
+  # Apply stage thresholds only from spring green-up onward (per district,
+  # from ndvi_phenology.csv). Before green-up, label "winter dormant".
+  # Winterkill (autumn/winter cold hardiness loss) is out of scope.
+  spring_scope_note: >
+    K-State C-646 thresholds apply to spring freeze injury after dormancy
+    break. Before green-up, wheat crowns are cold-hardened and can survive
+    much lower temperatures. We label pre-green-up nights as "winter
+    dormant: outside spring-frost model" with risk = none. Winterkill
+    assessment requires a separate cold-hardiness model (out of scope).
+
+  # Risk classification — ASSUMPTIONS (no single published source combines these bins)
+  # Based on C-646 stating thresholds are for ~2-hour exposure.
+  exceedance_moderate_deg: 2.0   # ASSUMPTION: degrees below critical temp for moderate/high boundary
+  duration_threshold_hours: 2    # C-646: thresholds are for 2-hour exposure
+  classification_note: >
+    Risk classes combine exceedance below the K-State C-646 critical
+    temperature with duration. The 2 degC exceedance bin and cross-
+    classification are project ASSUMPTIONS, not published thresholds.
+    C-646 thresholds are plant-level temperatures for 2-hour exposure;
+    we apply them to ERA5-Land 2 m air temperature, which overstates
+    frost exposure (especially with snow cover).
+
+  # Snow insulation rule
+  snow_insulation_depth_cm: 5.0  # ASSUMPTION
+  snow_sensitivity_depths_cm: [5, 10, 20]   # sensitivity analysis values
+  snow_note: >
+    ASSUMPTION: 5 cm snow depth assumed sufficient to insulate wheat
+    crowns. SDSU Extension states 3-6 inches (8-15 cm) of snow protects
+    wheat, but provides no primary citation. Frederiks et al. (2015)
+    covers post-heading frost in Australia, not snow insulation.
+    Sensitivity analysis at 5, 10, and 20 cm is included in outputs.
+
+  # Baseline models for comparison
+  baselines:
+    A: "Temperature only: t2m < 0 degC, any cereal cell"
+    B: "Temperature + growth stage: t2m < stage critical temp (K-State C-646), no snow"
+    C: "Full model: stage-aware + snow insulation rule"
+
+  # Stage-to-C-646 mapping (model stage name -> C-646 stage name)
+  stage_to_c646:
+    tillering: tillering
+    jointing: jointing
+    booting: boot
+    heading: heading
+    flowering: flowering
+    end_of_season: null            # mature crop, no spring-frost risk
+
+  # I/O
+  input_interim: data/interim/era5land_sivas_2025_hourly.nc
+  input_frost_events: data/processed/frost_events.csv
+  input_growth_stage: data/processed/growth_stage_daily.csv
+  input_cereal_cells: data/processed/cereal_cells.nc
+  input_phenology: data/processed/ndvi_phenology.csv
+  input_district_cereal: data/processed/district_cereal_area.csv
+  output_cell_night: data/processed/risk_cell_night.csv
+  output_district_night: data/processed/risk_district_night.csv
+  output_comparison: outputs/metrics/risk_baseline_comparison.txt
+  output_snow_sensitivity: outputs/metrics/risk_snow_sensitivity.txt
+
+# =====================================================================
+# Phase 10: Streamlit + Folium App
+# =====================================================================
+app:
+  title: "Sivas Spring Frost Risk — Prototype"
+  map_center: [39.55, 37.0]
+  map_zoom: 8
+  default_baseline: C
+  default_date: "2025-04-11"
+  input_district_night: data/processed/risk_district_night.csv
+  input_cell_night: data/processed/risk_cell_night.csv
+  input_districts_geojson: data/external/sivas_districts.geojson
+  input_phenology: data/processed/ndvi_phenology.csv
+  risk_colors:
+    none_dormant: "#bdc3c7"
+    none_no_exceedance: "#2ecc71"
+    low: "#f1c40f"
+    moderate: "#e67e22"
+    high: "#e74c3c"
+  risk_labels:
+    none_dormant: "Dormant (winter)"
+    none_no_exceedance: "No exceedance"
+    low: "Low"
+    moderate: "Moderate"
+    high: "High"
+
+# =====================================================================
+# Phase 14: ML Correction of ERA5-Land Night Minimum Temperature
+# =====================================================================
+correction:
+  stations:
+    sivas:
+      wmo: "17090"
+      name: "Sivas Nuri Demirag Airport (LTAR)"
+      lat: 39.8138       # true airport coordinates
+      lon: 36.9035
+      elev_m: 1597
+      role: training      # train correction model on this station
+    tokat:
+      wmo: "17086"
+      name: "Tokat"
+      lat: 40.30
+      lon: 36.5667
+      elev_m: 608
+      role: spatial_test   # independent spatial generalization test only
+
+  training_years: [2011, 2012, 2013, 2014, 2015, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  holdout_years: [2016, 2025]
+  spring_months: [3, 4, 5]        # March–May
+
+  night_window:
+    start_local: 18                # 18:00 local time
+    end_local: 9                   # 09:00 local time next day
+    min_station_hours: 12          # drop nights with fewer valid station hours
+    timezone: "Europe/Istanbul"    # handles DST correctly (UTC+2 winter / UTC+3 summer pre-Sep 2016)
+
+  # ERA5-Land variables to extract at station cells
+  era5_variables:
+    - temperature_2m
+    - skin_temperature
+    - dewpoint_temperature_2m
+    - u_component_of_wind_10m
+    - v_component_of_wind_10m
+    - snow_depth
+    - snow_cover
+    - surface_net_thermal_radiation_hourly
+
+  radiation_note: >
+    surface_net_thermal_radiation_hourly is the de-accumulated hourly band
+    on Earth Engine (ERA5-Land/HOURLY). Units: J/m² per hour. Convert to
+    W/m² by dividing by 3600. Clear nights should show strongly negative
+    values (~-50 to -100 W/m²); cloudy nights near 0.
+
+  features:
+    - t2m_min_c
+    - skt_min_c
+    - d2m_min_c
+    - ws10_mean
+    - ws10_min
+    - snow_depth_cm
+    - rh2m_at_min
+    - t2m_d2m_spread
+    - net_thermal_rad_wm2
+    - dem_mean
+    - hour_of_min
+    - doy
+
+  models:
+    - name: no_correction
+      type: baseline
+    - name: constant_bias
+      type: baseline
+    - name: linear
+      type: sklearn.linear_model.LinearRegression
+    - name: random_forest
+      type: sklearn.ensemble.RandomForestRegressor
+      params: {n_estimators: 200, max_depth: 8, random_state: 42}
+    - name: hist_gbr
+      type: sklearn.ensemble.HistGradientBoostingRegressor
+      params: {max_iter: 200, max_depth: 6, learning_rate: 0.1, random_state: 42}
+      note: >
+        Gradient boosting via scikit-learn HistGradientBoostingRegressor.
+        XGBoost unavailable on Intel macOS (requires libomp).
+        Same histogram-based gradient boosting method, no extra system libraries.
+    - name: quantile_mapping
+      type: custom
+      params: {n_quantiles: 100}
+      note: >
+        Empirical quantile mapping — standard climate bias-correction method.
+        Maps each ERA5 quantile to the corresponding station quantile, so the
+        corrected distribution matches the observed distribution. Particularly
+        effective at correcting distribution tails (coldest nights).
+
+  cold_night_threshold_c: -2.0     # station min below this = "cold night"
+  coldest_percentile: 10           # also report error on coldest 10% of nights
+
+  hourly_shift_note: >
+    The correction model predicts a night minimum. To feed the 2-hour duration
+    rule, we shift that night's hourly t2m by (predicted_min - ERA5_min).
+    This preserves the hourly temperature shape but adjusts the level.
+    ASSUMPTION: the bias is approximately constant across all hours of a
+    given night. This is a simplification.
+
+  spatial_assumption: >
+    The correction is learned at one station (Sivas airport, 1597 m) and
+    applied to all 362 province cells. This assumes the ERA5-Land warm bias
+    has similar structure across the province. The Tokat spatial test
+    (608 m, 71 km away) provides an indicative check but is not conclusive
+    due to the large elevation and climate difference.
+
+# =====================================================================
+# Phase 11: Forecast Mode (Open-Meteo)
+# =====================================================================
+forecast:
+  source: Open-Meteo
+  source_note: >
+    Free, no API key. 10,000 calls/day limit.
+    Provides archived past forecasts from 2022+ for hindcast testing.
+
+  # API endpoints
+  endpoints:
+    forecast: https://api.open-meteo.com/v1/forecast
+    archive: https://archive-api.open-meteo.com/v1/archive
+    historical_forecast: https://historical-forecast-api.open-meteo.com/v1/forecast
+    previous_runs: https://previous-runs-api.open-meteo.com/v1/forecast
+
+  # Model selection
+  model: best_match              # ICON/GFS blend, ~11 km, has snow depth
+  fallback_model: ecmwf_ifs025   # ECMWF IFS 0.25°, ~25 km
+
+  # Variable mapping: Open-Meteo name → interim variable + conversion
+  variables:
+    temperature_2m:
+      interim_var: t2m_c
+      units_from: degC
+      units_to: degC
+      factor: 1.0
+    dew_point_2m:
+      interim_var: d2m_c
+      units_from: degC
+      units_to: degC
+      factor: 1.0
+    wind_speed_10m:
+      interim_var: ws10
+      units_from: km/h
+      units_to: m/s
+      factor: 0.27778             # km/h → m/s
+    snow_depth:
+      interim_var: snow_depth_cm
+      units_from: m
+      units_to: cm
+      factor: 100.0
+
+  # Missing variables — assumptions
+  assumptions:
+    skin_temperature: >
+      Open-Meteo has no skin temperature. ASSUMPTION: skt_c := t2m_c.
+      This is conservative: skt is typically colder than t2m on clear
+      radiative nights, so using t2m understates frost exposure.
+    snow_cover: >
+      Open-Meteo has no fractional snow cover. ASSUMPTION:
+      snow_cover_pct = 100 if snow_depth > 0, else 0.
+    gdd_gap_fill: >
+      ERA5-Land arrives ~5 days late. The gap is filled using the
+      Open-Meteo ERA5 archive API (0.25° resolution). The GDD
+      difference vs ERA5-Land (0.1°) should be small but is not validated.
+    no_ml_correction: >
+      No ML bias correction on forecast data. Phase 14 correction was
+      trained on ERA5-Land reanalysis, a different data source.
+
+  # Batching — Open-Meteo accepts multi-point queries
+  batch_size: 50                   # coordinates per API call
+  pause_seconds: 0.5               # pause between batch calls (rate limit)
+
+  # Forecast horizon
+  fetch_days: 5                    # fetch 5 days of forecast
+  display_days: 3                  # show 3 days in the app
+
+  # Output paths
+  output_dir: data/forecast
+  hindcast_dir: data/forecast/hindcast
+  forecast_interim: data/forecast/forecast_interim.nc
+  forecast_cell_night: data/forecast/forecast_risk_cell_night.csv
+  forecast_district_night: data/forecast/forecast_risk_district_night.csv
+
+  # Hindcast configuration (April 2025 frost event)
+  hindcast:
+    lead_days: [1, 2, 3]            # forecast lead times to test
+    target_start: "2025-04-09"
+    target_end: "2025-04-13"
+    target_night: "2025-04-11"     # coldest night for comparison
+    station_min_c: -17.0           # WMO 17090 observed min on Apr 11
+    era5_min_c: -11.8              # ERA5-Land min on Apr 11
+    comparison_file: data/forecast/hindcast/hindcast_comparison.csv
+    snow_note: >
+      Snow depth is NOT available at specific lead times on the Previous Runs
+      API (returns all nulls with _previous_dayN suffixes). Snow is fetched
+      from the Historical Forecast API (stitched best short-range run) instead.
+      This means Baseline C snow insulation uses near-analysis snow, not a true
+      forecast. Temperature, dew point, and wind are true forecasts at the
+      specified lead time.

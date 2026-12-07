@@ -1,0 +1,41 @@
+SNOW INSULATION SENSITIVITY — coldest April night: 2016-04-21
+
+A higher snow-depth threshold is MORE strict: fewer cells count as
+insulated, so MORE cereal area stays at high/moderate risk.
+5 cm is the most generous (most cells insulated);
+20 cm is the most conservative (fewest cells insulated).
+
+The April result depends strongly on this assumption.
+'Snow insulation threshold for Sivas wheat' is a funded-phase
+research question (field measurement of crown temperature vs.
+snow depth under continental-climate conditions).
+
+Province-wide cereal area shares (coldest April night):
+  Model           none_no_exceedance           low      moderate          high
+  ------------------------------------------------------------------------
+  B (no snow)              85.3%         10.1%          4.6%          0.0%
+  C @5cm                   85.3%         10.1%          4.6%          0.0%
+  C @10cm                  85.3%         10.1%          4.6%          0.0%
+  C @20cm                  85.3%         10.1%          4.6%          0.0%
+
+Per-district high-risk share (coldest April night):
+  District              B  C@5cm  C@10cm  C@20cm
+  ----------------------------------------------
+  Akıncılar            0%      0%      0%      0%
+  Altınyayla           0%      0%      0%      0%
+  Divriği              0%      0%      0%      0%
+  Doğanşar             0%      0%      0%      0%
+  Gemerek              0%      0%      0%      0%
+  Gölova               0%      0%      0%      0%
+  Gürün                0%      0%      0%      0%
+  Hafik                0%      0%      0%      0%
+  Kangal               0%      0%      0%      0%
+  Koyulhisar           0%      0%      0%      0%
+  Merkez               0%      0%      0%      0%
+  Suşehri              0%      0%      0%      0%
+  Ulaş                 0%      0%      0%      0%
+  Yıldızeli            0%      0%      0%      0%
+  Zara                 0%      0%      0%      0%
+  İmranlı              0%      0%      0%      0%
+  Şarkışla             0%      0%      0%      0%
+
